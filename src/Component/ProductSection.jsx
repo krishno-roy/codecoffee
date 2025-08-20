@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import ProductImage1 from "../assets/coffee1-Cf01rm9W.png";
 import ProductImage2 from "../assets/coffee3-DipYPMyo.png";
 
@@ -23,26 +24,81 @@ const ProductList = [
   },
 ];
 
+// Variants
+const zoomIn = {
+  hidden: { scale: 0.5, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
+const fadeUp = {
+  hidden: { y: 40, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeOut", delay: 0.3 },
+  },
+};
+
+const container = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.25, delayChildren: 0.5 },
+  },
+};
+
+const productItem = {
+  hidden: { x: -50, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
 const ProductSection = () => {
   return (
     <div className="container mx-auto py-10 px-4">
       {/* Heading */}
       <div className="max-w-2xl mx-auto text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">
+        <motion.h2
+          variants={zoomIn}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-10% 0px" }}
+          className="text-3xl md:text-4xl font-bold text-black mb-4"
+        >
           Fresh and <span className="text-yellow-600">Tasty coffee</span>
-        </h2>
-        <p className="text-gray-600 text-sm md:text-base">
+        </motion.h2>
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-10% 0px" }}
+          className="text-gray-600 text-sm md:text-base"
+        >
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos
           reprehenderit eum ducimus, distinctio cum eaque totam voluptatem ex
           dolorem fuga.
-        </p>
+        </motion.p>
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-10% 0px" }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"
+      >
         {ProductList.map((product) => (
-          <div
+          <motion.div
             key={product.id}
+            variants={productItem}
             className="bg-white p-6 rounded-xl hover:shadow-xl transition duration-300"
           >
             <div className="text-center">
@@ -58,9 +114,9 @@ const ProductSection = () => {
                 {product.Discription}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 };
